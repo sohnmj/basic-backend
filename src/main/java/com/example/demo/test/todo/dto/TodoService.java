@@ -39,17 +39,38 @@ public class TodoService {
 
     public TodoDTO update(Long id, TodoDTO todoDTO) {
         Todo todo=todoRepository.findById(id).orElse(null);
-        if(todoDTO.getTitle()!=null){
-            todo.setTitle(todoDTO.getTitle());
+        if(todo!=null){
+            String title=todo.getTitle();
+            Boolean completed=todo.getCompleted();
+            Long Id=todo.getId();
+            if(todoDTO.getTitle()!=null){
+                title=todoDTO.getTitle();
+            }
+            if(todoDTO.getCompleted()!=null){
+                completed=todoDTO.getCompleted();
+            }
+            todo=Todo.builder()
+                    .id(Id)
+                    .title(title)
+                    .completed(completed)
+                    .build();
+
+            Todo saveTodo=todoRepository.save(todo);
+            return TodoDTO.builder()
+                    .id(saveTodo.getId())
+                    .title(saveTodo.getTitle())
+                    .completed(saveTodo.getCompleted())
+                    .build();
         }
-        if(todoDTO.getCompleted()!=null){
-            todo.setCompleted(todoDTO.getCompleted());
-        }
-        Todo saveTodo=todoRepository.save(todo);
+        return null;
+    }
+    public TodoDTO findById(Long id) {
+        Todo todo = todoRepository.findById(id).orElseThrow(()->new RuntimeException("not found"));
         return TodoDTO.builder()
-                .id(saveTodo.getId())
-                .title(saveTodo.getTitle())
-                .completed(saveTodo.getCompleted())
+                .id(todo.getId())
+                .title(todo.getTitle())
+                .completed(todo.getCompleted())
                 .build();
+
     }
 }

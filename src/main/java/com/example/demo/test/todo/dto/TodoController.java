@@ -1,5 +1,4 @@
 package com.example.demo.test.todo.dto;
-
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -31,5 +30,16 @@ public class TodoController {
         return  ResponseEntity.ok(updateDTO);
 
     }
+    @GetMapping("{id}")
+    public ResponseEntity<TodoDTO> getById(@PathVariable Long id) {
+        TodoDTO byId = todoService.findById(id);
+        return  ResponseEntity.ok(byId);
+    }
+    @PutMapping("{id}")
+    public ResponseEntity<TodoDTO>put(@RequestBody TodoDTO todoDTO,@PathVariable Long id) {
+        TodoDTO update = todoService.update(id, todoDTO);
+        return  ResponseEntity.ok(update);
+    }
+
 
 }
